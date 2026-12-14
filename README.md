@@ -37,3 +37,20 @@ Extracted with `--strip-components=1` into a prefix, yields:
 <prefix>/lib/pkgconfig/flac.pc   (relocatable: prefix=${pcfiledir}/../..)
 <prefix>/include/FLAC/*.h
 ```
+
+### `mwadc-ffi-<tree>` (used by harrypm/MISRC-GUI)
+
+Prebuilt **mwadc_ffi.dll**, the Magewell Pro Capture raw-ADC driver
+(`third_party/mwadc` in MISRC-GUI, a mirror of
+[JonasCz/mwadc](https://github.com/JonasCz/mwadc)), for the MISRC-GUI Windows
+jobs, which bundle it inside `MISRC.exe`. `<tree>` is the first 12 characters of
+`git rev-parse HEAD:third_party/mwadc`, so every mwadc sync gets its own release.
+
+Built by MISRC-GUI's `.github/workflows/mwadc-cache.yml` (`scripts/build-mwadc-ffi.ps1`:
+Rust MSVC toolchain, `+crt-static`, so no VC++ runtime is needed). Run it after an
+mwadc sync; until a release exists for the new tree, the Windows jobs build the DLL
+with cargo themselves.
+
+Assets:
+- `mwadc_ffi-windows-x86_64.dll`, `mwadc_ffi-windows-arm64.dll`
+- `*.sha256` — sha256sum sidecar files (the jobs check them).
